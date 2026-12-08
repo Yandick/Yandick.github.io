@@ -1,0 +1,38 @@
+[
+  {
+    "title": "FreoStream: Enhancing Stream Guardrails via Future-Aware Reasoning and Safety-Aligned Optimization",
+    "authors": [
+      { "name": "Jianwei Wang" },
+      { "name": "Guoyang Shen" },
+      { "name": "Yanhong Wu", "isMe": true },
+      { "name": "Haoran Li" },
+      { "name": "Hao Peng" },
+      { "name": "Huiping Zhuang" },
+      { "name": "Cen Chen" },
+      { "name": "Ziqian Zeng" }
+    ],
+    "venue": "arXiv",
+    "year": "2026",
+    "type": "preprint",
+    "status": "preprint",
+    "links": [{ "type": "arxiv", "href": "https://arxiv.org/abs/2606.13737" }]
+  },
+  {
+    "title": "ChemVTS-Bench: Evaluating Visual-Textual-Symbolic Reasoning of Multimodal Large Language Models in Chemistry",
+    "authors": [
+      { "name": "Zhiyuan Huang" },
+      { "name": "Baichuan Yang" },
+      { "name": "Zikun He" },
+      { "name": "Yanhong Wu", "isMe": true },
+      { "name": "Fang Hongyu" },
+      { "name": "Zhenhe Liu" },
+      { "name": "Lin Dongsheng" },
+      { "name": "Bing Su" }
+    ],
+    "venue": "arXiv",
+    "year": "2025",
+    "type": "preprint",
+    "status": "preprint",
+    "links": [{ "type": "arxiv", "href": "https://arxiv.org/abs/2511.17909" }]
+  }
+]

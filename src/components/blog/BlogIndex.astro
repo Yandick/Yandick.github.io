@@ -1,0 +1,59 @@
+---
+import { Paginator, PostPreview } from '@/components/pages'
+import { Button } from '@/components/user'
+import PageLayout from '@/layouts/BaseLayout.astro'
+import { blogCategoryLabel, blogCategoryPath, type BlogListPage } from '@/server'
+import { sitePath } from '@/utils/locale'
+
+type Props = BlogListPage
+
+const { posts, category, categories, currentPage, lastPage, listPath, paginationPath } = Astro.props
+const locale = Astro.currentLocale
+const title = category ? blogCategoryLabel(category) : 'Blog'
+---
+
+<PageLayout meta={{ title }}>
+  <main class='mt-6 lg:mt-10'>
+    <h1 class='animate mb-6 text-3xl font-medium' id='content-header'>{title}</h1>
+    {!!categories.length && (
+      <nav class='animate mb-6 flex flex-wrap gap-2' aria-label='Blog categories'>
+        <Button
+          title='All'
+          href={sitePath(locale, '/blog')}
+          style='pill'
+          aria-current={category ? undefined : 'page'}
+        />
+        {categories.map((name) => (
+          <Button
+            title={blogCategoryLabel(name)}
+            href={sitePath(locale, blogCategoryPath(name))}
+            style='pill'
+            aria-current={name === category ? 'page' : undefined}
+          />
+        ))}
+      </nav>
+    )}
+    <section aria-label='Blog posts' class='animate' id='content'>
+      {posts.length ? (
+        <ul class='flex flex-col gap-y-4 text-start'>
+          {posts.map((post) => <PostPreview {post} detailed />)}
+        </ul>
+      ) : (
+        <p class='text-muted-foreground'>{locale === 'en' ? 'No posts yet.' : '还没有文章。'}</p>
+      )}
+      <Paginator
+        {currentPage}
+        {lastPage}
+        firstPage={sitePath(locale, listPath)}
+        pagePath={sitePath(locale, paginationPath)}
+      />
+    </section>
+  </main>
+</PageLayout>
+
+<style is:global>
+  nav[aria-label='Blog categories'] [aria-current='page'] {
+    border-color: hsl(var(--foreground) / 0.28);
+    color: hsl(var(--foreground));
+  }
+</style>

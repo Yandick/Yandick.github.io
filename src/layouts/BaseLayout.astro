@@ -1,6 +1,6 @@
 ---
 import BaseHead from '@/components/BaseHead.astro'
-import config from '@/site-config'
+import profile from '@/content/profile.json'
 
 import { Footer, Header, ThemeProvider } from '@/components/basic'
 import type { SiteMeta } from '@/types'
@@ -11,11 +11,13 @@ import '@/assets/styles/app.css'
 interface Props {
   meta: SiteMeta
   highlightColor?: string
+  languageFallback?: string
 }
 
 const {
-  meta: { articleDate, description = config.description, ogImage, title },
-  highlightColor
+  meta: { articleDate, description = profile.siteTitle, ogImage, title },
+  highlightColor,
+  languageFallback
 } = Astro.props
 
 const currentLocale = Astro.currentLocale || 'zh'
@@ -26,17 +28,6 @@ const langAttr = currentLocale === 'en' ? 'en' : 'zh'
   <head>
     <BaseHead {articleDate} {description} {ogImage} {title} />
     <ThemeProvider />
-    <!-- Google tag (gtag.js) -->
-    <script is:inline async src='https://www.googletagmanager.com/gtag/js?id=G-23SWRT8LTH'></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || []
-      function gtag() {
-        dataLayer.push(arguments)
-      }
-      gtag('js', new Date())
-
-      gtag('config', 'G-23SWRT8LTH')
-    </script>
   </head>
 
   <body class='flex justify-center bg-background'>
@@ -88,7 +79,7 @@ const langAttr = currentLocale === 'en' ? 'en' : 'zh'
       )
     }
     <div class='w-full max-w-[70rem] px-4 sm:px-7 lg:px-10'>
-      <Header />
+      <Header {languageFallback} />
       <slot />
       <Footer />
     </div>

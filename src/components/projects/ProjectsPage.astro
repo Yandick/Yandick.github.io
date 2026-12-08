@@ -1,0 +1,15 @@
+---
+import ProjectSection from '@/components/projects/ProjectSection.astro'
+import projects from '@/content/projects.json'
+import PageLayout from '@/layouts/CommonPage.astro'
+
+const locale = Astro.currentLocale === 'en' ? 'en' : 'zh'
+const localizedProjects = projects.map((project) => ({
+  ...project,
+  description: project.description?.[locale] || project.summary
+}))
+---
+
+<PageLayout title='Projects'>
+  <ProjectSection projects={localizedProjects} />
+</PageLayout>

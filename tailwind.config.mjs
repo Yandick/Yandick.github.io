@@ -85,7 +85,8 @@ const typographyConfig = ({ theme }) => ({
 /** @type {import('tailwindcss').Config} */
 const config = {
   content: [
-    './src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'
+    './src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}',
+    './content/blog/**/*.{md,mdx}'
   ],
   darkMode: ['class'],
   safelist: ['dark'],

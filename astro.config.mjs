@@ -1,25 +1,15 @@
-// @ts-check
-
 import { rehypeHeadingIds } from '@astrojs/markdown-remark'
-// Adapters
-import vercel from '@astrojs/vercel'
-import cloudflare from '@astrojs/cloudflare'
-// Integrations
-import AstroAxiIntegration from './src/axi-integration.ts'
+import mdx from '@astrojs/mdx'
+import sitemap from '@astrojs/sitemap'
+import tailwind from '@astrojs/tailwind'
 import { defineConfig } from 'astro/config'
-// Rehype & remark packages
+import rehypeExternalLinks from 'rehype-external-links'
 import rehypeKatex from 'rehype-katex'
-import remarkMath from 'remark-math'
 import remarkGfm from 'remark-gfm'
+import remarkMath from 'remark-math'
 
-// Others
-// import { visualizer } from 'rollup-plugin-visualizer'
-
-// Local integrations
-import { outputCopier } from './src/plugins/output-copier.ts'
-// Local rehype & remark plugins
+import { remarkAddZoomable, remarkReadingTime } from './src/plugins/remark-plugins.ts'
 import rehypeAutolinkHeadings from './src/plugins/rehype-auto-link-headings.ts'
-// Shiki
 import {
   addCopyButton,
   addLanguage,
@@ -28,65 +18,28 @@ import {
   transformerNotationHighlight,
   updateStyle
 } from './src/plugins/shiki-transformers.ts'
-import config from './src/site.config.ts'
+import profile, { zoomClass } from './src/site.config.ts'
 
-const platform = process.env.DEPLOYMENT_PLATFORM || 'vercel'
-const isCloudflare = platform === 'cloudflare'
-const isGithubPages = platform === 'github'
-
-// https://astro.build/config
 export default defineConfig({
-  // Top-Level Options
-  site: isGithubPages ? `https://${config.personal?.domains?.githubPages || 'example.github.io'}/` : (isCloudflare ? `https://${config.personal?.domains?.cloudflare || 'example.pages.dev'}/` : `https://${config.personal?.domains?.main || 'example.com'}/`),
-  // base: '/docs',
+  site: profile.siteUrl,
+  output: 'static',
   trailingSlash: 'never',
-
-  // Internationalization
+  scopedStyleStrategy: 'where',
   i18n: {
     locales: ['zh', 'en'],
     defaultLocale: 'zh',
-    routing: {
-      prefixDefaultLocale: false
-    }
+    routing: { prefixDefaultLocale: false }
   },
-
-  adapter: isGithubPages ? undefined : (isCloudflare ? cloudflare() : vercel()),
-  output: isGithubPages ? 'static' : (isCloudflare ? 'static' : 'server'),
-
-  image: {
-    service: {
-      entrypoint: 'astro/assets/services/sharp'
-    }
-  },
-
-  integrations: [
-    // astro-axi will automatically add sitemap, mdx & tailwind
-    // sitemap(),
-    // mdx(),
-    // tailwind({ applyBaseStyles: false }),
-    AstroAxiIntegration(config),
-    // (await import('@playform/compress')).default({
-    //   SVG: false,
-    //   Exclude: ['index.*.js']
-    // }),
-
-    // Temporary fix vercel adapter
-    // static build method is not needed
-    outputCopier({
-      integ: ['sitemap', 'pagefind']
-    })
-  ],
-  // root: './my-project-directory',
-
-  // Prefetch Options
+  integrations: [sitemap(), mdx({ optimize: true }), tailwind({ applyBaseStyles: false })],
   prefetch: true,
-  // Server Options
-  server: {
-    host: true
-  },
-  // Markdown Options
+  server: { host: true },
   markdown: {
-    remarkPlugins: [remarkMath, remarkGfm],
+    remarkPlugins: [
+      remarkMath,
+      remarkGfm,
+      [remarkAddZoomable, { className: zoomClass }],
+      remarkReadingTime
+    ],
     rehypePlugins: [
       rehypeHeadingIds,
       [rehypeKatex, {}],
@@ -97,6 +50,14 @@ export default defineConfig({
           properties: { className: ['anchor'] },
           content: { type: 'text', value: '#' }
         }
+      ],
+      [
+        rehypeExternalLinks,
+        {
+          content: { type: 'text', value: ' ↗' },
+          target: '_blank',
+          rel: ['nofollow', 'noopener', 'noreferrer']
+        }
       ]
     ],
     remarkRehype: {
@@ -104,12 +65,8 @@ export default defineConfig({
       footnoteBackLabel: '返回内容',
       footnoteBackContent: '↑'
     },
-    // https://docs.astro.build/en/guides/syntax-highlighting/
     shikiConfig: {
-      themes: {
-        light: 'github-light',
-        dark: 'github-dark'
-      },
+      themes: { light: 'github-light', dark: 'github-dark' },
       transformers: [
         transformerNotationDiff(),
         transformerNotationHighlight(),
@@ -119,13 +76,5 @@ export default defineConfig({
         addCopyButton(2000)
       ]
     }
-  },
-  vite: {
-    // plugins: [
-    //   visualizer({
-    //     emitFile: true,
-    //     filename: 'stats.html'
-    //   })
-    // ]
   }
 })

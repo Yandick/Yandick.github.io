@@ -16,7 +16,7 @@ const { as: Tag = 'div', class: className, href, heading, subheading, date } = A
   <div class='relative flex flex-col gap-y-2'>
     <div class='flex flex-col gap-y-1'>
       <h2 class='text-lg font-semibold text-foreground transition-colors duration-200'>{heading}</h2>
-      <p class='text-sm text-muted-foreground'>{subheading}</p>
+      {subheading && <p class='text-sm text-muted-foreground'>{subheading}</p>}
       {date && <p class='text-xs text-muted-foreground/80 font-mono'>{date}</p>}
     </div>
     <slot />

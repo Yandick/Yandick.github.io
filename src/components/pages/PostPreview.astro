@@ -1,21 +1,22 @@
 ---
 import { Image } from 'astro:assets'
-import { render, type CollectionEntry, type CollectionKey } from 'astro:content'
+import { render } from 'astro:content'
 import type { HTMLTag, Polymorphic } from 'astro/types'
-import { getRelativeLocaleUrl } from 'astro:i18n'
 
+import { blogPostPath, type BlogPostEntry } from '@/server'
 import { cn } from '@/utils'
-import { Button, FormattedDate, Icon } from '@/components/user'
+import { sitePath } from '@/utils/locale'
+import { FormattedDate, Icon } from '@/components/user'
 
 type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
-  post: CollectionEntry<CollectionKey>
+  post: BlogPostEntry
   detailed?: boolean
   class?: string
 }
 
 const { as: Tag = 'div', post, detailed = false, class: className } = Astro.props
 
-const { id, data } = post
+const { data } = post
 
 const { remarkPluginFrontmatter } = await render(post)
 const postDate = data.updatedDate ?? data.publishDate
@@ -28,14 +29,6 @@ const heroImageProps = data.heroImage ? {
   height: data.heroImage.height || 630
 } : undefined
 
-function getLocalizedUrl(locale: string | undefined, path: string) {
-  let url = getRelativeLocaleUrl(locale || 'zh', path)
-  // 移除尾部斜杠（除了根路径 /）
-  if (url !== '/' && url.endsWith('/')) {
-    url = url.slice(0, -1)
-  }
-  return url
-}
 ---
 
 <li
@@ -55,7 +48,7 @@ function getLocalizedUrl(locale: string | undefined, path: string) {
       !detailed && 'sm:flex-row',
       detailed && data.heroImage && 'max-md:pt-24'
     )}
-    href={getLocalizedUrl(Astro.currentLocale, `/blog/${id}`)}
+    href={sitePath(Astro.currentLocale, blogPostPath(post))}
     data-astro-prefetch
   >
     {
@@ -106,14 +99,14 @@ function getLocalizedUrl(locale: string | undefined, path: string) {
         detailed && (
           <>
             {/* desc */}
-            <p
+            {data.description && <p
               class={cn(
                 'line-clamp-2 pt-1 text-sm text-muted-foreground sm:line-clamp-3',
                 data.heroImage && 'sm:me-24'
               )}
             >
               {data.description}
-            </p>
+            </p>}
             <div class='flex items-center gap-2 py-1.5 text-sm italic leading-4 text-muted-foreground sm:py-3'>
               {/* reading time */}
               <span class='flex items-center gap-1'>
@@ -135,12 +128,10 @@ function getLocalizedUrl(locale: string | undefined, path: string) {
   </a>
   <!-- tags -->
   {
-    detailed && data.tags && (
+    detailed && !!data.tags.length && (
       <ul class='tag-list mt-1 flex flex-wrap gap-2'>
         {data.tags.map((tag: string) => (
-          <li>
-            <Button title={tag} href={getLocalizedUrl(Astro.currentLocale, `/tags/${tag}`)} style='pill' />
-          </li>
+          <li class='rounded-full border border-border bg-muted px-3 py-1 text-xs text-muted-foreground'>{tag}</li>
         ))}
       </ul>
     )
@@ -156,14 +147,13 @@ function getLocalizedUrl(locale: string | undefined, path: string) {
   }
   .post-preview:hover {
     &,
-    & .tag-list a {
+    & .tag-list li {
       background-color: var(
         --preview-highlight-bg,
         hsl(var(--muted) / var(--tw-bg-opacity, 1))
       ) !important;
     }
-    & > a,
-    & .tag-list a:hover {
+    & > a {
       color: var(--preview-highlight-final) !important;
     }
     & > a .preview-redirect {

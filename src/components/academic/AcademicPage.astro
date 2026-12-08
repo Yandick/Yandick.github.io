@@ -1,0 +1,36 @@
+---
+import { Icon, PublicationSection } from '@/components/user'
+import profile from '@/content/profile.json'
+import publications from '@/content/publications.json'
+import PageLayout from '@/layouts/CommonPage.astro'
+import type { iconsType } from '@/types'
+
+const locale = Astro.currentLocale === 'en' ? 'en' : 'zh'
+const headings = [
+  { depth: 2, slug: 'about-me', text: 'About Me' },
+  { depth: 2, slug: 'research-interests', text: 'Research Interests' },
+  { depth: 2, slug: 'publications', text: 'Publications' }
+]
+---
+
+<PageLayout title='Academic' {headings}>
+  <h2 id='about-me'>About Me<a class='anchor' href='#about-me'>#</a></h2>
+  <p>{profile.academic.bio[locale]}</p>
+
+  <h2 id='research-interests'>
+    Research Interests<a class='anchor' href='#research-interests'>#</a>
+  </h2>
+  <div class='not-prose grid gap-4 sm:grid-cols-2'>
+    {profile.academic.researchInterests.map(({ title, icon }) => (
+      <div class='flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-foreground/25'>
+        <span class='flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary'>
+          <Icon name={icon as iconsType} class='size-5' />
+        </span>
+        <span class='font-medium leading-snug text-foreground'>{title[locale]}</span>
+      </div>
+    ))}
+  </div>
+
+  <h2 id='publications'>Publications<a class='anchor' href='#publications'>#</a></h2>
+  <PublicationSection {publications} />
+</PageLayout>

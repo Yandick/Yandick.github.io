@@ -1,15 +1,14 @@
 ---
 // import { ClientRouter } from 'astro:transitions'
 
-import { prod } from '@/utils/server'
 import type { SiteMeta } from '@/types'
-import config from '@/site-config'
+import profile from '@/content/profile.json'
 
 type Props = SiteMeta
 
 const { articleDate, description, ogImage, title } = Astro.props
 
-const siteTitle = `${title} ${config.titleDelimiter} ${config.title}`
+const siteTitle = `${title} • ${profile.siteTitle}`
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 const socialImageURL = new URL(ogImage ? ogImage : '/images/social-card.webp', Astro.url).href
 ---
@@ -20,10 +19,7 @@ const socialImageURL = new URL(ogImage ? ogImage : '/images/social-card.webp', A
 <title>{siteTitle}</title>
 
 {/* Icons / Favicon */}
-<link rel='apple-touch-icon' sizes='180x180' href='/favicon/favicon.ico' />
-<link rel='icon' type='image/png' sizes='32x32' href='/favicon/favicon.ico' />
-<link rel='icon' type='image/png' sizes='16x16' href='/favicon/favicon.ico' />
-<link rel='manifest' href='/favicon/site.webmanifest' />
+<link rel='icon' type='image/png' sizes='64x64' href='/favicon.png' />
 
 {/* Font preloads */}
 <link rel='preload' href='/fonts/Satoshi-Variable.ttf' as='font' type='font/ttf' crossorigin />
@@ -41,7 +37,7 @@ const socialImageURL = new URL(ogImage ? ogImage : '/images/social-card.webp', A
 {/* Primary Meta Tags */}
 <meta content={siteTitle} name='title' />
 <meta content={description} name='description' />
-<meta content={config.author} name='author' />
+<meta content={profile.name} name='author' />
 
 {/* Theme Color */}
 <meta content='' name='theme-color' />
@@ -51,15 +47,15 @@ const socialImageURL = new URL(ogImage ? ogImage : '/images/social-card.webp', A
 <meta content={title} property='og:title' />
 <meta content={description} property='og:description' />
 <meta content={canonicalURL} property='og:url' />
-<meta content={config.title} property='og:site_name' />
-<meta content={config.locale.attrs} property='og:locale' />
+<meta content={profile.siteTitle} property='og:site_name' />
+<meta content={Astro.currentLocale === 'en' ? 'en_US' : 'zh_CN'} property='og:locale' />
 <meta content={socialImageURL} property='og:image' />
 <meta content='1200' property='og:image:width' />
 <meta content='630' property='og:image:height' />
 {
   articleDate && (
     <>
-      <meta content={config.author} property='article:author' />
+      <meta content={profile.name} property='article:author' />
       <meta content={articleDate} property='article:published_time' />
     </>
   )
@@ -79,7 +75,7 @@ const socialImageURL = new URL(ogImage ? ogImage : '/images/social-card.webp', A
 <link
   rel='alternate'
   type='application/rss+xml'
-  title={config.title}
+  title={profile.siteTitle}
   href={`${Astro.site}rss.xml`}
 />
 
@@ -87,27 +83,3 @@ const socialImageURL = new URL(ogImage ? ogImage : '/images/social-card.webp', A
 
 {/* Styles */}
 <link rel='stylesheet' href='/styles/global.css' />
-
-{/* View transitions */}
-<!-- <ClientRouter /> -->
-<!-- <script is:inline>
-  const style = document.createElement('style')
-  style.textContent = `* { transition: none !important; }`
-  document.addEventListener('astro:after-swap', () => {
-    document.head.appendChild(style)
-    setTimeout(() => {
-      style.remove()
-    }, 100)
-  })
-</script> -->
-
-{
-  /* User script*/
-  prod && (
-    <script>
-      console.log( '%c Astro Theme Axi %c https://github.com/Axi404/',
-      'color:#fff;background:linear-gradient(90deg,#448bff,#44e9ff);padding:5px 0;',
-      'color:#000;background:linear-gradient(90deg,#44e9ff,#ffffff);padding:5px 10px 5px 0px;' )
-    </script>
-  )
-}

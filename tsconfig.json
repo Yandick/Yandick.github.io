@@ -17,17 +17,16 @@
     "paths": {
       "@/assets/*": ["src/assets/*"],
       "@/components/*": ["src/components/*"],
+      "@/content/*": ["content/*"],
       "@/layouts/*": ["src/layouts/*"],
       "@/utils": ["src/utils/index.ts"],
       "@/utils/*": ["src/utils/*"],
       "@/plugins/*": ["src/plugins/*"],
-      "@/pages/*": ["src/pages/*"],
       "@/types": ["src/types/index.ts"],
       "@/types/*": ["src/types/*"],
       "@/site-config": ["src/site.config.ts"],
       "@/libs/*": ["src/libs/*"],
-      "@/schemas/*": ["src/schemas/*"],
-      "@/server": ["src/server.ts"],
+      "@/server": ["src/blog.ts"],
       "@/public/*": ["public/*"]
     }
   },

@@ -1,6 +1,7 @@
 ---
 import type { CollectionKey, InferEntrySchema } from 'astro:content'
-import config from '@/site-config'
+import profile from '@/content/profile.json'
+import { share } from '@/site-config'
 
 import { cn, getFormattedDate } from '@/utils'
 import { QRCode } from '@/components/advanced'
@@ -23,7 +24,7 @@ const shares = {
     link: `http://service.weibo.com/share/share.php?url=${Astro.url}&title=${title}&pic=${image}`
   },
   x: {
-    link: `https://x.com/intent/tweet?text='${title}'&url='${Astro.url}'&via='${config.author}'`
+    link: `https://x.com/intent/tweet?text='${title}'&url='${Astro.url}'&via='${profile.name}'`
   },
   bluesky: {
     link: `https://bsky.app/intent/compose?text=${title}%0A${Astro.url}`
@@ -65,7 +66,7 @@ const shares = {
   <div class='flex flex-row flex-wrap justify-start gap-x-5 gap-y-1 sm:gap-x-8'>
     <div class='flex gap-x-2 sm:flex-col'>
       <span>Author</span>
-      <span class='text-sm text-foreground max-sm:place-self-center'>{config.author}</span>
+      <span class='text-sm text-foreground max-sm:place-self-center'>{profile.name}</span>
     </div>
     {
       publishDate && (
@@ -107,7 +108,7 @@ const shares = {
         <Icon class='size-5' name='qrcode' />
       </button>
       {
-        (config.content?.share || []).map((share: any) => (
+        share.map((share) => (
           <a
             href={shares[share as keyof typeof shares].link}
             target='_blank'

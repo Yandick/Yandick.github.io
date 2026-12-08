@@ -1,0 +1,11 @@
+[
+  {
+    "name": "lead-screening-agent",
+    "summary": "LLM screening agent with deterministic state-machine decisions",
+    "description": {
+      "zh": "获客初筛 Agent（kapibala）：三次独立 LLM 调用分别估计意图、情绪与跟进请求，由确定性状态机与真值表策略从 4 个动作中选择唯一合法动作，LLM 只估计、不决策。分层安全防护：输入注入检测、滑动窗口限流、动作白名单、输出 canary 哨兵，红蓝攻防 18/18 通过，103 项测试全绿。",
+      "en": "Lead pre-screening agent (kapibala): three independent LLM calls estimate intent, dissatisfaction and follow-up requests, while a deterministic state machine and truth-table policy pick the single legal action out of four — the LLM estimates, it never decides. Layered defenses: input injection guard, sliding-window rate limiting, action allowlist and output canary checks. 18/18 red-team attacks blocked, 103 tests green."
+    },
+    "links": [{ "type": "github", "href": "https://github.com/Yandick/lead-screening-agent" }]
+  }
+]

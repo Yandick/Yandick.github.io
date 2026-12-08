@@ -1,31 +1,11 @@
 ---
+import type { ComponentProps } from 'astro/types'
 import { cn } from '@/utils'
 import PublicationCard from './PublicationCard.astro'
 
 interface Props {
   class?: string
-  publications: Array<{
-    title: string
-    authors: Array<{
-      name: string
-      isMe?: boolean
-      isEqual?: boolean
-      isCoreContributor?: boolean
-      role?: 'corresponding' | 'project-leader'
-      homepage?: string
-    }>
-    authorsAlphabetical?: boolean
-    venue: string
-    year: string
-    type: 'conference' | 'journal' | 'workshop' | 'preprint'
-    abstract?: string
-    links: {
-      type: string
-      href: string
-    }[]
-    status: 'published' | 'accepted' | 'under-review' | 'preprint'
-    citations?: number
-  }>
+  publications: ComponentProps<typeof PublicationCard>['publication'][]
   groupByYear?: boolean
 }
 

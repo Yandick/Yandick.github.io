@@ -1,15 +1,13 @@
 ---
 // https://github.com/francoischalifour/medium-zoom
-import config from '@/site-config'
-
-if (!config.integ.mediumZoom.enable) return {}
+import { zoomClass } from '@/site-config'
 
 interface Props {
   selector?: string
   background?: string
 }
 
-const { selector = config.integ.mediumZoom.selector, background = 'hsl(var(--background) / 0.8)' } =
+const { selector = `.prose .${zoomClass}`, background = 'hsl(var(--background) / 0.8)' } =
   Astro.props
 ---
 

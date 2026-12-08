@@ -8,14 +8,14 @@ function removeDupsAndLowerCase(array: string[]) {
   return Array.from(distinctItems)
 }
 
-// Shared schema for both collections
-const blogSchema = ({ image }: { image: () => any }) =>
+const blogSchema = ({ image }: import('astro:content').SchemaContext) =>
   z.object({
     // Required
-    title: z.string().max(60),
-    description: z.string().max(160),
+    title: z.string().min(1),
+    description: z.string().default(''),
     publishDate: z.coerce.date(),
     // Optional
+    slug: z.string().optional(),
     updatedDate: z.coerce.date().optional(),
     heroImage: z
       .object({
@@ -29,49 +29,21 @@ const blogSchema = ({ image }: { image: () => any }) =>
       })
       .optional(),
     tags: z.array(z.string()).default([]).transform(removeDupsAndLowerCase),
-    category: z.string().optional(),
+    category: z.string().trim().toLowerCase().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(),
     language: z.string().optional(),
     draft: z.boolean().default(false),
     // Integrations
-    comment: z.boolean().default(true),
     pixivLink: z.string().optional()
   })
 
 const blog = defineCollection({
-  // Load Chinese version: index.md or index.mdx
-  loader: glob({ base: './src/content/blogs', pattern: '**/index.{md,mdx}' }),
+  loader: glob({ base: './content/blog', pattern: ['**/*.{md,mdx}', '!**/*-en.{md,mdx}'] }),
   schema: blogSchema
 })
 
 const blogEn = defineCollection({
-  // Load English version: index-en.md or index-en.mdx
-  loader: glob({ base: './src/content/blogs', pattern: '**/index-en.{md,mdx}' }),
+  loader: glob({ base: './content/blog', pattern: '**/*-en.{md,mdx}' }),
   schema: blogSchema
 })
 
-const collectionSchema = ({ image }: { image: () => any }) =>
-  z.object({
-    title: z.string(),
-    /** Optional English title used on /en routes */
-    title_en: z.string().optional(),
-    description: z.string().optional(),
-    /** Optional English description used on /en routes */
-    description_en: z.string().optional(),
-    heroImage: z
-      .object({
-        src: image(),
-        alt: z.string().optional(),
-        inferSize: z.boolean().optional(),
-        width: z.number().optional(),
-        height: z.number().optional()
-      })
-      .optional(),
-    bloglist: z.array(z.string()).default([])
-  })
-
-const postCollections = defineCollection({
-  loader: glob({ base: './src/content/collection', pattern: '**/*.{md,mdx}' }),
-  schema: collectionSchema
-})
-
-export const collections = { blog, blogEn, postCollections }
+export const collections = { blog, blogEn }

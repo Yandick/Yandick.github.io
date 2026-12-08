@@ -1,14 +1,14 @@
-import config from '@/site-config'
+import { dateLocale, dateOptions } from '@/site-config'
 
-const dateFormat = new Intl.DateTimeFormat(config.locale.dateLocale, config.locale.dateOptions)
+const dateFormat = new Intl.DateTimeFormat(dateLocale, dateOptions)
 
 export function getFormattedDate(
   date: string | number | Date,
   options?: Intl.DateTimeFormatOptions
 ) {
   if (typeof options !== 'undefined') {
-    return new Date(date).toLocaleDateString(config.locale.dateLocale, {
-      ...(config.locale.dateOptions as Intl.DateTimeFormatOptions),
+    return new Date(date).toLocaleDateString(dateLocale, {
+      ...dateOptions,
       ...options
     })
   }

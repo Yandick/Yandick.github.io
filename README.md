@@ -1,28 +1,46 @@
-# GitHub 个人主页
+# Yandick 的个人主页
 
-这是一个基于 [Astro](https://astro.build/) 的 GitHub 个人主页项目。
+网站包含首页、Blog、Academic 和 Projects。日常内容都在 `content/`。
 
-## 模板来源
+| 要改什么 | 打开这里 |
+| --- | --- |
+| 名字、简介、教育和实习经历、联系方式和研究方向 | [content/profile.json](content/profile.json) |
+| 头像 | [content/avatar.png](content/avatar.png) |
+| 论文 | [content/publications.json](content/publications.json) |
+| 项目 | [content/projects.json](content/projects.json) |
+| 博客文章和配图 | [content/blog/](content/blog/) |
 
-本项目模板参考自 [Axi-Theme](https://github.com/Axi404/Axi-Theme?tab=readme-ov-file#)。
+论文填一次，首页和 Academic 都会更新。项目在 Projects 页面显示，缺少详细介绍时会用 `summary`。`zh` 和 `en` 对应中英文文字。
 
-## 上线前建议优先修改
+## 写博客
 
-- `src/site.config.ts`
-  修改站点标题、作者名、描述、GitHub 用户名、邮箱、域名等全局信息。
-- `src/pages/index.astro`
-  修改首页自我介绍、教育经历等默认占位内容。
-- `src/pages/about/index.astro`
-  修改个人简介、镜像站、版权说明、主题说明等模板文案。
-- `src/pages/projects/index.astro`
-  替换默认项目、赞助二维码和赞助者示例数据。
-- `src/pages/academic/index.astro`
-  如果你不做学术主页，建议删除或隐藏；如果保留，需要替换全部示例内容。
-- `src/content/blogs/*` 与 `src/content/collection/docs.md`
-  当前仍是模板说明文档和示例文章，建议删除或改成你自己的内容。
-- `public/avatar/*`、`public/favicon/*`、`public/images/social-card.webp`、`public/cv.pdf`
-  替换成你自己的头像、图标、社交分享图和简历文件。
+在 `content/blog/` 新建 `my-first-post.md`，文件名会成为网址的一部分。
 
-## 备注
+```markdown
+---
+title: 我的第一篇文章
+publishDate: 2026-12-08
+---
 
-这个模板目前更接近“主题演示站”，不是直接可上线的个人主页。正式部署到 GitHub Pages 前，建议先把默认作者信息、示例文章和占位页面清理干净。
+在这里写正文。
+```
+
+保存后，文章会出现在 Blog，地址是 `/blog/my-first-post`。文章还可以按需添加这些字段。
+
+- `description` 是列表里的简短说明。
+- `category` 可以用 `research`、`tech`、`daily`、`journal`，也可以用像 `reading-notes` 这样的英文短名。分类由文章自动生成。
+- `tags: [astro, notes]` 会在文章和列表卡片上显示标签。
+- `draft: true` 让文章只在本地开发预览中出现。
+
+文章有配图时，可以在 `content/blog/` 下建一个文件夹，把 `index.md` 和图片放在一起，再用 `![图片说明](./image.png)` 插入。已有的 `index.mdx` 也可以继续编辑。英文版可保存成 `my-first-post-en.md` 或同目录的 `index-en.md`，缺少翻译的页面会显示已有版本。
+
+## 本地预览
+
+```sh
+pnpm install
+pnpm dev
+```
+
+浏览器打开 `http://localhost:4321`。`pnpm build` 会检查并构建静态站点。推送到 `main` 后，已有的 GitHub Actions 会部署到 GitHub Pages。
+
+网站基于 [Astro](https://astro.build/)，样式来自 [Axi Theme](https://github.com/Axi404/Axi-Theme)。

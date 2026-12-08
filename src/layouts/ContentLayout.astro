@@ -3,27 +3,27 @@ import { BackToTop } from '@/components/pages'
 import type { SiteMeta } from '@/types'
 import { cn } from '@/utils'
 import PageLayout from '@/layouts/BaseLayout.astro'
-import { integ } from '@/site-config'
+import { typography } from '@/site-config'
 
 interface Props {
   meta: SiteMeta
   highlightColor?: string
-  back?: string
+  showSidebar?: boolean
 }
 
-const { meta, highlightColor, back = '/', ...props } = Astro.props
+const { meta, highlightColor, showSidebar = true, ...props } = Astro.props
 ---
 
 <PageLayout {meta} {highlightColor} {...props}>
   <main class='mt-6 items-start gap-x-10 md:flex'>
     {/* Sidebar */}
-    <aside
+    {showSidebar && <aside
       class='animate top-24 min-w-48 basis-60 overflow-y-scroll max-md:hidden md:sticky md:order-2 lg:shrink-0'
       style='height:calc(100vh - 8rem);'
       id='sidebar'
     >
       <slot name='sidebar' />
-    </aside>
+    </aside>}
 
     <article class='min-w-0 grow'>
       {/* Content header */}
@@ -34,7 +34,7 @@ const { meta, highlightColor, back = '/', ...props } = Astro.props
       {/* Content */}
       <div
         id='content'
-        class={cn('max-w-none animate mt-8 md:min-w-[45ch]', integ.typography.class)}
+        class={cn('max-w-none animate mt-8 md:min-w-[45ch]', typography)}
       >
         <slot />
       </div>

@@ -1,32 +1,19 @@
 ---
-import type { BlogPostEntry } from '@/utils/server'
+import { blogPostPath, type BlogPostEntry } from '@/server'
+import { sitePath } from '@/utils/locale'
 
 import { cn } from '@/utils'
 
 type Props = {
-  id: string
-  collections: BlogPostEntry[]
+  post: BlogPostEntry
+  posts: BlogPostEntry[]
   class?: string
 }
 
-// Get the requested entry
-const { id, collections, class: className } = Astro.props
-const path = Astro.url.pathname.split('/').slice(0, -1).join('/')
-
-// Get the current post and its category
-const currentPost = collections.find((x) => x.id === id)
-const currentCategory = currentPost?.data.category
-
-// Filter collections if category exists
-let navigationCollections = collections
-if (currentCategory) {
-  navigationCollections = collections.filter((x) => x.data.category === currentCategory)
-}
-
-// Get the next and prev entries (modulo to wrap index)
-const index = navigationCollections.findIndex((x) => x.id === id)
-const prev = navigationCollections[index - 1]
-const next = navigationCollections[index + 1]
+const { post, posts, class: className } = Astro.props
+const index = posts.findIndex(({ id, collection }) => id === post.id && collection === post.collection)
+const prev = posts[index - 1]
+const next = posts[index + 1]
 ---
 
 <div class={cn('flex max-sm:flex-col sm:justify-between gap-2', className)}>
@@ -34,7 +21,7 @@ const next = navigationCollections[index + 1]
     {
       prev && (
         <a
-          href={`${path}/${prev.id}`}
+          href={sitePath(Astro.currentLocale, blogPostPath(prev))}
           class='group inline-flex items-center gap-x-2 rounded-xl px-4 py-2 no-underline transition-colors duration-300 hover:bg-muted max-sm:max-w-[80%] sm:flex'
         >
           <svg
@@ -70,7 +57,7 @@ const next = navigationCollections[index + 1]
     {
       next && (
         <a
-          href={`${path}/${next.id}`}
+          href={sitePath(Astro.currentLocale, blogPostPath(next))}
           class='group inline-flex items-center gap-x-2 rounded-xl px-4 py-2 text-right no-underline transition-colors duration-300 hover:bg-muted max-sm:float-end max-sm:max-w-[80%] sm:flex'
         >
           <p class='truncate font-medium transition-colors'>{next.data.title}</p>

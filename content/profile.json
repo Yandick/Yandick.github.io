@@ -1,0 +1,41 @@
+{
+  "siteTitle": "Yandick's blog",
+  "siteUrl": "https://yandick.github.io",
+  "name": "Yanhong Wu",
+  "location": "China",
+  "github": "https://github.com/Yandick",
+  "email": "Dev1ce.yhwu@gmail.com",
+  "scholar": "https://scholar.google.com/citations?user=W9mT0rcAAAAJ&hl=zh-CN",
+  "bio": {
+    "zh": "Ciallo～(∠・ω< )⌒★ 这里是 吴彦弘，华南理工大学本科生。",
+    "en": "Ciallo～(∠・ω< )⌒★ I'm Yanhong Wu, an undergraduate student at South China University of Technology."
+  },
+  "education": [
+    {
+      "heading": "South China University of Technology",
+      "subheading": "Undergraduate",
+      "date": "2023/9-2027/7"
+    },
+    {
+      "heading": "Zhejiang University",
+      "subheading": "Intern",
+      "date": "2026/11-2027/1"
+    }
+  ],
+  "academic": {
+    "bio": {
+      "zh": "我是华南理工大学的 2027 届本科生，研究兴趣是模型内部的机制和可解释性，大模型和Agent的安全。目前在研究Agent各种安全能力的评测。",
+      "en": "I'm an undergraduate student at South China University of Technology (Class of 2027). My research interests include model mechanisms and interpretability, as well as LLM and agent safety. I'm currently studying how to evaluate different safety capabilities in AI agents."
+    },
+    "researchInterests": [
+      {
+        "title": { "zh": "模型机制与可解释性", "en": "Model Mechanisms & Interpretability" },
+        "icon": "search"
+      },
+      {
+        "title": { "zh": "大语言模型与智能体安全", "en": "LLM & Agent Safety" },
+        "icon": "shield"
+      }
+    ]
+  }
+}
